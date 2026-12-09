@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite the paper and the data record."
+message: "If you use this software, please cite the paper, this software and the data record."
 title: "photonic-mlip: machine-learned molecular dynamics on a photonic processor"
 authors:
   - family-names: Friederich
@@ -8,7 +8,14 @@ authors:
     orcid: "https://orcid.org/0000-0003-4465-1465"
 license: MIT
 repository-code: "https://github.com/aimat-lab/photonic-mlip"
+doi: "10.5281/zenodo.25009781"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25009782"
+    description: "photonic-mlip v1.0, the version of the paper"
+  - type: doi
+    value: "10.5281/zenodo.25009781"
+    description: "photonic-mlip, all versions"
   - type: doi
     value: "10.5281/zenodo.24792432"
     description: "Data for: Machine-learned molecular dynamics on a photonic processor"
