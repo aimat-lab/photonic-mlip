@@ -1,0 +1,29 @@
+[project]
+name = "npubench"
+version = "0.1.0"
+description = "Benchmark of the Q.ANT photonic NPU for atomistic ML (KIT)."
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "numpy>=2.0",
+    "ml_dtypes>=0.5",
+    "scipy>=1.13",
+]
+
+[project.optional-dependencies]
+# Runtime dependencies of the Q.ANT toolkit on the NPS. The toolkit wheel itself is not on PyPI;
+# setup_nps.sh installs it from /opt/qant/toolkit after `uv sync`.
+npu = [
+    "pylibiio>=0.25,<1",  # must match the system libiio 0.25
+    "pyserial",
+    "toml",
+]
+
+[dependency-groups]
+analysis = [
+    "matplotlib>=3.11.2",
+]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.10"]
+build-backend = "uv_build"

@@ -1,0 +1,13 @@
+{
+ "title": "photonic-mlip: code of \"Machine-learned molecular dynamics on a photonic processor\"",
+ "upload_type": "software",
+ "creators": [
+  {"name": "Friederich, Pascal", "affiliation": "Karlsruhe Institute of Technology (KIT)", "orcid": "0000-0003-4465-1465"}
+ ],
+ "license": "mit",
+ "keywords": ["machine-learned interatomic potentials", "molecular dynamics", "photonic computing", "analog hardware"],
+ "related_identifiers": [
+  {"identifier": "10.5281/zenodo.24792432", "relation": "isSupplementedBy", "resource_type": "dataset"},
+  {"identifier": "10.5281/zenodo.24793568", "relation": "references", "resource_type": "software"}
+ ]
+}
