@@ -69,7 +69,8 @@ arrow((79.5, 36), (83.5, 36))
 arrow((91, 42.5), (9.5, 42.5), INK2, rad=0.22)
 ax.text(50, 53.5, "next time step (0.5–1 fs), 10$^4$–10$^5$ steps per run", ha="center", fontsize=6.0,
         color=INK2)
-ax.text(89, 10, "bf16 in and out\n~13 ms per call\n0.5 GMAC s$^{-1}$", ha="center", va="center", fontsize=6.0,
+R_lab, tc_lab = today()  # driver 2.4.3, as hw.R and hw.tc
+ax.text(89, 10, f"bf16 in and out\n{tc_lab * 1e3:.2f} ms per call\n{R_lab / 1e9:.1f} GMAC s$^{{-1}}$", ha="center", va="center", fontsize=6.0,
         color=C_NPU, linespacing=1.2)
 letter(ax, "a", x=0.005, y=1.0)
 
