@@ -18,7 +18,7 @@ Data and models are in the Zenodo record "Data for: Machine-learned molecular dy
 (doi:10.5281/zenodo.24792432), the fine-tuned teacher of the reaction in a separate record under the Academic Software
 Licence (doi:10.5281/zenodo.24793568).
 
-This code is archived on Zenodo: doi:10.5281/zenodo.25009782 (v1.0, the version of the paper), all versions
+This code is archived on Zenodo: doi:10.5281/zenodo.25096983 (v1.0.1, the version of the paper), all versions
 doi:10.5281/zenodo.25009781.
 
 ## Installation
