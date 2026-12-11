@@ -11,9 +11,6 @@ repository-code: "https://github.com/aimat-lab/photonic-mlip"
 doi: "10.5281/zenodo.25009781"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25096983"
-    description: "photonic-mlip v1.0.1, the version of the paper"
-  - type: doi
     value: "10.5281/zenodo.25009781"
     description: "photonic-mlip, all versions"
   - type: doi

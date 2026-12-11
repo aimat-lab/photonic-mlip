@@ -1,0 +1,107 @@
+{
+ "system": "cluster",
+ "workdir": "al/cluster",
+ "teacher": "omol-0",
+ "committee": 8,
+ "threads": 9,
+ "train": {
+  "data": [
+   "data/ref_cluster/hw21_T300_s1[01]_*.extxyz@::10",
+   "data/ref_cluster/hw21_T400_s13_*.extxyz@::10",
+   "data/cluster/*.extxyz@::2"
+  ],
+  "holdout": [
+   "data/ref_cluster/hw21_T300_s12_*.extxyz@::25"
+  ],
+  "train_only": [
+   "data/cluster_sr/*.extxyz",
+   "data/cluster_r3/*.extxyz",
+   "data/cluster_r4/*.extxyz"
+  ],
+  "args": [
+   "--elements",
+   "1",
+   "8",
+   "--r-cut",
+   "6.0",
+   "--n-max",
+   "6",
+   "--l-max",
+   "4",
+   "--kind",
+   "cos",
+   "--sigma-w",
+   "1",
+   "--core",
+   "--f-scale",
+   "0.5",
+   "--lr",
+   "1e-3",
+   "--K",
+   "256"
+  ]
+ },
+ "md": {
+  "per_member": 4,
+  "frame_fs": 25,
+  "args": [
+   "--system",
+   "cluster",
+   "--ps",
+   "10",
+   "--start",
+   "data/ref_cluster/hw21_T300_s1[01]_*.extxyz",
+   "data/ref_cluster/hw21_T400_s13_*.extxyz"
+  ],
+  "runs": [
+   [
+    "--T",
+    "250"
+   ],
+   [
+    "--T",
+    "300"
+   ],
+   [
+    "--T",
+    "350"
+   ],
+   [
+    "--T",
+    "400"
+   ],
+   [
+    "--T",
+    "450"
+   ],
+   [
+    "--T",
+    "300",
+    "--force-noise",
+    "0.03"
+   ],
+   [
+    "--T",
+    "300",
+    "--force-noise",
+    "0.1"
+   ],
+   [
+    "--T",
+    "300"
+   ]
+  ]
+ },
+ "select": {
+  "top": 15,
+  "random": 5,
+  "gap": 4,
+  "skip": 0
+ },
+ "label": {
+  "fmax": 15,
+  "dmin": 0.6,
+  "threads": 4
+ },
+ "cores": 76
+}

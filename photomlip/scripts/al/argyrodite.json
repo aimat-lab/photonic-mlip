@@ -1,0 +1,82 @@
+{
+ "system": "argyrodite",
+ "workdir": "al/argyrodite",
+ "teacher": "matpes-r2scan-0",
+ "committee": 8,
+ "threads": 9,
+ "cores": 128,
+ "gpus": 4,
+ "train": {
+  "data": [
+   "data/ref_argy/*.extxyz@::4"
+  ],
+  "holdout": [
+   "data/ref_argy_holdout/*.extxyz@::20"
+  ],
+  "train_only": [
+   "data/argy_sr/*.extxyz"
+  ],
+  "args": [
+   "--elements", "3", "15", "16", "17",
+   "--r-cut", "5.0",
+   "--n-max", "6",
+   "--l-max", "4",
+   "--kind", "cos",
+   "--sigma-w", "1",
+   "--core",
+   "--f-scale", "1.0",
+   "--clip", "50",
+   "--epochs", "150",
+   "--lr", "3e-4",
+   "--K", "256",
+   "--h", "1024"
+  ],
+  "member_args": [
+   [],
+   [],
+   [],
+   [],
+   ["--K", "512", "--lr-w", "0.5"],
+   ["--K", "512", "--lr-w", "0.5"],
+   ["--h", "2048", "--lr-a", "0.5"],
+   ["--h", "2048", "--lr-a", "0.5"]
+  ]
+ },
+ "md": {
+  "per_member": 4,
+  "frame_fs": 50,
+  "args": [
+   "--system", "argyrodite",
+   "--ps", "20"
+  ],
+  "runs": [
+   ["--T", "300"],
+   ["--T", "600"],
+   ["--T", "900"],
+   ["--T", "1100"],
+   ["--start", "data/ref_argy/argy_n52_*swap0*.extxyz", "--T", "450"],
+   ["--start", "data/ref_argy/argy_n52_*swap0*.extxyz", "--T", "750"],
+   ["--start", "data/ref_argy/argy_n52_*swap0*.extxyz", "--T", "600", "--strain", "-0.02"],
+   ["--start", "data/ref_argy/argy_n52_*swap0*.extxyz", "--T", "900", "--strain", "0.02"],
+   ["--T", "600", "--swap", "1"],
+   ["--T", "900", "--swap", "2"],
+   ["--start", "data/ref_argy/argy_n104_*.extxyz", "--T", "600"],
+   ["--start", "data/ref_argy/argy_n104_*.extxyz", "--T", "900"],
+   ["--T", "600", "--force-noise", "0.03"],
+   ["--T", "900", "--force-noise", "0.03"],
+   ["--T", "600", "--force-noise", "0.1"],
+   ["--start", "data/ref_argy/argy_n52_*swap0*.extxyz", "--T", "1100", "--strain", "0.02"]
+  ]
+ },
+ "select": {
+  "top": 15,
+  "random": 5,
+  "gap": 4,
+  "skip": 0
+ },
+ "label": {
+  "fmax": 15,
+  "dmin": 0.6,
+  "threads": 4
+ }
+}
